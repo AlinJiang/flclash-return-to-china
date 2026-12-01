@@ -42,6 +42,14 @@ const ROUTES = [
   ['tcp', 'c2c.cdn.wechat.com', 443, '回国或直连'],
   // Needs a China IP for other reasons.
   ['tcp', 'h5api.m.taobao.com', 443, '回国或直连'],
+  // The captcha hosts Aliyun's FAQ names, and two more Taobao pages were seen calling, leave by Taobao's IP;
+  // Sukka rejects ynuf, us.ynuf and acjs, and unblock.txt lets them through.
+  ['tcp', 'ynuf.aliapp.org', 443, '回国或直连'],
+  ['tcp', 'us.ynuf.aliapp.org', 443, '回国或直连'],
+  ['tcp', 'acjs.aliyun.com', 443, '回国或直连'],
+  ['tcp', 'cf.aliyun.com', 443, '回国或直连'],
+  ['tcp', 'cfall.aliyun.com', 443, '回国或直连'],
+  ['tcp', 'sg-wum.alibaba.com', 443, '回国或直连'],
   ['tcp', 'www.zj.gov.cn', 443, '回国或直连'],
   ['tcp', 'www.icbc.com.cn', 443, '回国或直连'],
   ['tcp', 'www.abchina.com', 443, '回国或直连'],
@@ -102,6 +110,9 @@ const ROUTES = [
   ['tcp', '192.168.1.1', 80, 'DIRECT'],
   // A 回国节点 rule skipped for UDP must not fall through to DIRECT.
   ['udp', 'api.bilibili.com', 443, 'REJECT'],
+  // ph5.ynuf.aliapp.org on UDP 3478 (STUN, by its port) stays rejected: unblocked, it would leave DIRECT
+  // and show the home IP next to Taobao's China one.
+  ['udp', 'ph5.ynuf.aliapp.org', 3478, 'REJECT'],
   ['udp', 'www.baidu.com', 443, 'DIRECT'],
   ['udp', 'www.google.com', 443, 'DIRECT'],
 ];
