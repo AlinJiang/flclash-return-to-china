@@ -28,6 +28,8 @@ const SAMPLE_PAYLOADS = {
   'domainset/reject': [
     '+.doubleclick-cn.net', '+.amdc.m.taobao.com', '+.adash.m.taobao.com', 'btrace.video.qq.com', '+.rum.battle.net',
     'vd.l.qq.com', 'vd6.l.qq.com', 'vi.l.qq.com',
+    // Taken from the list on 2026-12-01.
+    '+.ynuf.aliapp.org', '+.acjs.aliyun.com',
   ],
   'non_ip/reject': ['IP-CIDR,203.107.1.0/24,no-resolve', 'DOMAIN-KEYWORD,wxsnsdy'],
   'non_ip/reject-no-drop': ['DOMAIN-SUFFIX,bvmlt.top'],

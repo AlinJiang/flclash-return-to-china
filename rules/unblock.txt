@@ -13,3 +13,9 @@ DOMAIN-SUFFIX,mountaintoys.cn
 DOMAIN-SUFFIX,yirujs.com
 # 同一类 PCDN，2026-11-07 的 6 个视频里还没出现，提前放行，免得 App 被跳到这里时又卡住。
 DOMAIN-SUFFIX,szbdyd.com
+
+# 淘宝和阿里云验证码的设备识别与风控脚本：Sukka 把它们列进了 reject。2026-12-01 在 Mac 的 Edge 上逛淘宝，
+# 几分钟里 ynuf.aliapp.org 被拦 22 次、acjs.aliyun.com 被拦 4 次，账号随后被淘宝风控以"爬虫、脚本"限制访问。
+# 阿里云验证码的接入文档要求放行 ynuf.aliapp.org 和 us.ynuf.aliapp.org。放行后按 return.txt 跟淘宝一起回国。
+DOMAIN-SUFFIX,ynuf.aliapp.org
+DOMAIN,acjs.aliyun.com
