@@ -84,6 +84,9 @@ const ROUTES = [
   ['tcp', '203.107.1.1', 443, 'REJECT'],
   ['tcp', 'amdc.m.taobao.com', 443, 'REJECT'],
   ['tcp', 'adash.m.taobao.com', 443, 'REJECT'],
+  // Taobao's page error and performance reports stay rejected with Taobao direct.
+  ['tcp', 'retcode.taobao.com', 443, 'REJECT'],
+  ['tcp', 'err.taobao.com', 443, 'REJECT'],
   ['tcp', 'btrace.video.qq.com', 443, 'REJECT'],
   ['tcp', 'wxsnsdy.video.qq.com', 443, 'REJECT'],
   // Our own files win over every community list.
@@ -102,11 +105,17 @@ const ROUTES = [
   ['tcp', 'h5api.m.taobao.com', 443, 'DIRECT'],
   ['tcp', 'login.taobao.com', 443, 'DIRECT'],
   ['tcp', 'www.tmall.com', 443, 'DIRECT'],
+  ['tcp', 'g.taobao.net', 443, 'DIRECT'],
+  ['tcp', 'www.taobao.org', 443, 'DIRECT'],
+  ['tcp', 'm.tb.cn', 443, 'DIRECT'],
+  ['tcp', 'www.taobao', 443, 'DIRECT'],
+  ['tcp', 'www.tmall', 443, 'DIRECT'],
   ['tcp', 'g.alicdn.com', 443, 'DIRECT'],
   ['tcp', 'ynuf.aliapp.org', 443, 'DIRECT'],
   ['tcp', 'us.ynuf.aliapp.org', 443, 'DIRECT'],
   ['tcp', 'acjs.aliyun.com', 443, 'DIRECT'],
   ['tcp', 'cf.aliyun.com', 443, 'DIRECT'],
+  ['tcp', 'cfall.aliyun.com', 443, 'DIRECT'],
   ['tcp', 'sg-wum.alibaba.com', 443, 'DIRECT'],
   ['tcp', 'www.google.com', 443, 'DIRECT'],
   ['tcp', '223.5.5.5', 443, 'DIRECT'],
@@ -115,6 +124,7 @@ const ROUTES = [
   ['udp', 'api.bilibili.com', 443, 'REJECT'],
   // ph5.ynuf.aliapp.org on UDP 3478 (STUN, by its port) leaves by the same home IP as Taobao.
   ['udp', 'ph5.ynuf.aliapp.org', 3478, 'DIRECT'],
+  ['udp', 'acjs.aliyun.com', 443, 'DIRECT'],
   ['udp', 'www.baidu.com', 443, 'DIRECT'],
   ['udp', 'www.google.com', 443, 'DIRECT'],
 ];
