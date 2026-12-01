@@ -14,12 +14,9 @@ DOMAIN-SUFFIX,yirujs.com
 # 同一类 PCDN，2026-11-07 的 6 个视频里还没出现，提前放行，免得 App 被跳到这里时又卡住。
 DOMAIN-SUFFIX,szbdyd.com
 
-# 淘宝页面调用的验证码资源（ynuf、us.ynuf 是阿里云验证码文档点名的，acjs 是抓包看到的、用途未证实）：Sukka 把它们列进了 reject。2026-12-01 在 Mac 的 Edge 上逛淘宝，
-# 3 分钟里 ynuf.aliapp.org 被拦 22 次、acjs.aliyun.com 被拦 4 次；当时账号已被淘宝风控以"爬虫、脚本"限制访问
-# （拦截是否就是风控的原因，未证实）。阿里云验证码的接入文档要求放行 ynuf.aliapp.org 和 us.ynuf.aliapp.org。
-# 放行后按 return.txt 跟淘宝一起回国。
-# 只放行这几个，不放行 ynuf.aliapp.org 整个后缀：页面还向 ph5.ynuf.aliapp.org 的 UDP 3478 发请求（看端口像 STUN），
-# 回国节点不支持 UDP 时，443 以外的 UDP 会直连，放行就会从家里的美国 IP 出去；所以它和改动前一样被拦。
-DOMAIN,ynuf.aliapp.org
-DOMAIN,us.ynuf.aliapp.org
+# 淘宝页面调用的验证码和设备识别资源：Sukka 把它们列进了 reject。2026-12-01 在 Mac 的 Edge 上逛淘宝，3 分钟里
+# ynuf.aliapp.org 被拦 22 次、它的 ph5 子域 UDP 3478（看端口像 STUN）被拦 11 次、acjs.aliyun.com 被拦 4 次，
+# 当时账号正被淘宝风控以"爬虫、脚本"限制访问（拦截是否就是原因，未证实）。阿里云验证码的接入文档要求放行
+# ynuf.aliapp.org 和 us.ynuf.aliapp.org。放行后跟淘宝一样直连，从同一个家庭 IP 出去。
+DOMAIN-SUFFIX,ynuf.aliapp.org
 DOMAIN,acjs.aliyun.com

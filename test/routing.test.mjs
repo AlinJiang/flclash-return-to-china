@@ -41,15 +41,6 @@ const ROUTES = [
   ['tcp', 'c2c.cdn.weixin.qq.com', 443, '回国或直连'],
   ['tcp', 'c2c.cdn.wechat.com', 443, '回国或直连'],
   // Needs a China IP for other reasons.
-  ['tcp', 'h5api.m.taobao.com', 443, '回国或直连'],
-  // The captcha hosts Aliyun's FAQ names, and two more Taobao pages were seen calling, leave by Taobao's IP;
-  // Sukka rejects ynuf, us.ynuf and acjs, and unblock.txt lets them through.
-  ['tcp', 'ynuf.aliapp.org', 443, '回国或直连'],
-  ['tcp', 'us.ynuf.aliapp.org', 443, '回国或直连'],
-  ['tcp', 'acjs.aliyun.com', 443, '回国或直连'],
-  ['tcp', 'cf.aliyun.com', 443, '回国或直连'],
-  ['tcp', 'cfall.aliyun.com', 443, '回国或直连'],
-  ['tcp', 'sg-wum.alibaba.com', 443, '回国或直连'],
   ['tcp', 'www.zj.gov.cn', 443, '回国或直连'],
   ['tcp', 'www.icbc.com.cn', 443, '回国或直连'],
   ['tcp', 'www.abchina.com', 443, '回国或直连'],
@@ -105,14 +96,25 @@ const ROUTES = [
   ['tcp', 'www.baidu.com', 443, 'DIRECT'],
   ['tcp', 'weixin.qq.com', 443, 'DIRECT'],
   ['tcp', 'mobilegw.alipay.com', 443, 'DIRECT'],
+  // Taobao and Tmall, with the captcha and fingerprint hosts their pages call, leave by the home IP:
+  // through the airport's shared China IP the account kept getting restricted (2026-12-01).
+  // Sukka rejects ynuf (all of it) and acjs, and unblock.txt lets them through.
+  ['tcp', 'h5api.m.taobao.com', 443, 'DIRECT'],
+  ['tcp', 'login.taobao.com', 443, 'DIRECT'],
+  ['tcp', 'www.tmall.com', 443, 'DIRECT'],
+  ['tcp', 'g.alicdn.com', 443, 'DIRECT'],
+  ['tcp', 'ynuf.aliapp.org', 443, 'DIRECT'],
+  ['tcp', 'us.ynuf.aliapp.org', 443, 'DIRECT'],
+  ['tcp', 'acjs.aliyun.com', 443, 'DIRECT'],
+  ['tcp', 'cf.aliyun.com', 443, 'DIRECT'],
+  ['tcp', 'sg-wum.alibaba.com', 443, 'DIRECT'],
   ['tcp', 'www.google.com', 443, 'DIRECT'],
   ['tcp', '223.5.5.5', 443, 'DIRECT'],
   ['tcp', '192.168.1.1', 80, 'DIRECT'],
   // A 回国节点 rule skipped for UDP must not fall through to DIRECT.
   ['udp', 'api.bilibili.com', 443, 'REJECT'],
-  // ph5.ynuf.aliapp.org on UDP 3478 (STUN, by its port) stays rejected: unblocked, it would leave DIRECT
-  // and show the home IP next to Taobao's China one.
-  ['udp', 'ph5.ynuf.aliapp.org', 3478, 'REJECT'],
+  // ph5.ynuf.aliapp.org on UDP 3478 (STUN, by its port) leaves by the same home IP as Taobao.
+  ['udp', 'ph5.ynuf.aliapp.org', 3478, 'DIRECT'],
   ['udp', 'www.baidu.com', 443, 'DIRECT'],
   ['udp', 'www.google.com', 443, 'DIRECT'],
 ];

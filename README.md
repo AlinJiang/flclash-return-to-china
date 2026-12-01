@@ -2,8 +2,8 @@
 
 在海外使用回国机场时，按需回国：
 
-- 只有必须用中国大陆 IP 的服务走回国节点：影音版权、淘宝天猫、政务、银行、运营商。
-- 其余流量全部本地直连，包括微信、支付宝、百度、京东这些海外本来就能正常用的国内服务。
+- 只有必须用中国大陆 IP 的服务走回国节点：影音版权、政务、银行、运营商。
+- 其余流量全部本地直连，包括微信、支付宝、淘宝天猫、百度、京东这些海外本来就能正常用的国内服务。
 - 拦截广告。
 
 多台 FlClash 设备共用 GitHub 上同一份 `override.js`。机场订阅和凭据只留在各自设备上，仓库里没有任何机场 URL、token 或节点信息。
@@ -58,7 +58,7 @@ iPhone 没有 FlClash，出门时用 Shadowrocket：[`shadowrocket/README.md`](s
 | --- | --- | --- | --- |
 | 1 | 广告 | 拒绝 | Sukka reject 系列；v2fly 爱奇艺、优酷、芒果、腾讯音乐、CCTV 的 `@ads`。`rules/unblock.txt` 里的域名不拦 |
 | 2 | `rules/direct.txt` | 直连 | 本仓库：WeType、微信视频号和朋友圈视频、v2fly 没标海外版的银行和运营商海外公司 |
-| 3 | `rules/return.txt` | 回国节点 | 本仓库：腾讯视频、网易云的 163jiasu 接口别名、淘宝天猫、政务、v2fly 缺的银行域名 |
+| 3 | `rules/return.txt` | 回国节点 | 本仓库：腾讯视频、网易云的 163jiasu 接口别名、政务、v2fly 缺的银行域名 |
 | 4 | 发往 3 的 QUIC，而当前节点不支持 UDP | 拒绝 | 见下文“UDP 和 QUIC” |
 | 5 | 各平台海外版、银行和运营商的海外公司 | 直连 | v2fly `xxx@!cn`（B 站国际版、iQ.com、优酷国际版、工行海外分行、中银香港、平安香港等） |
 | 6 | 海外也能直连的 CDN | 直连 | Sukka `domestic_cdn`（B 站图片、网易云音频、淘宝静态资源等）；v2fly `bilibili-cdn`（B 站视频） |
@@ -101,7 +101,7 @@ iPhone 没有 FlClash，出门时用 Shadowrocket：[`shadowrocket/README.md`](s
 ## 去广告
 
 - **Sukka 是主力**：基础域名集约 14 万条，外加关键词规则，每天构建两次，有白名单避免误杀。它还会拦截 App 自带的 HTTPDNS（例如淘宝的 `amdc.m.taobao.com`），迫使 App 改用系统 DNS，回国名单才能按域名匹配到它们。
-- **去广告排在所有规则之前**，包括本仓库的 `direct.txt` 和 `return.txt`：`return.txt` 里的 `taobao.com` 不会把 Sukka 拦截的淘宝广告、统计和 HTTPDNS 一起放行送去回国。Sukka 没收录、只在 v2fly `alibaba@ads` 里的少数淘宝统计域名仍随淘宝回国：没有引用 `alibaba@ads`，因为它还包含第三方 App 调起淘宝时用的百川 SDK 等域名，拦掉可能影响登录和跳转。
+- **去广告排在所有规则之前**，包括本仓库的 `direct.txt` 和 `return.txt`：`return.txt` 里的 `video.qq.com` 不会把 Sukka 拦截的腾讯视频广告和统计一起放行送去回国。没有引用 v2fly `alibaba@ads`，因为它还包含第三方 App 调起淘宝时用的百川 SDK 等域名，拦掉可能影响登录和跳转。
 - **v2fly 只补影音平台的 `@ads`**，免得这些广告和统计域名混在平台列表里跟着走回国。
 - **路由器上的去广告 DNS 对 FlClash 设备基本不起作用**：FlClash 运行时，直连流量的域名由核心用机场 DNS 解析；虚拟网卡模式下，设备的 DNS 查询会被 FlClash 接管。它适合给电视等不跑 FlClash 的设备用。
 
@@ -172,7 +172,8 @@ CI（`.github/workflows/test.yml`）在每个 PR、每次合并和每天定时�
 
 - 名单是白名单：名单外的服务在海外受限时，先切“全局”应急，再把它加进 `rules/return.txt`。
 - 爱奇艺、优酷、芒果、腾讯视频“版权校验只在接口上”是推断，没有实测过；B 站、网易云、QQ 音乐有实测依据。某个平台的 CDN 若也校验 IP，把 CDN 域名加进 `return.txt`。
-- `return.txt` 的 `video.qq.com` 后缀会带上腾讯视频以外的少量主机；已知的微信视频号和朋友圈视频已在 `direct.txt` 中排除。淘宝的商品视频随淘宝走回国。
+- `return.txt` 的 `video.qq.com` 后缀会带上腾讯视频以外的少量主机；已知的微信视频号和朋友圈视频已在 `direct.txt` 中排除。
+- 淘宝天猫直连：2026-12-01 走回国节点时，账号反复被淘宝风控以"爬虫、脚本"限制访问；机场节点的中国 IP 由很多人共用，网页同时还有阿里的静态资源从海外直连。改直连前，在海外直连用淘宝没有遇到风控。直连时价格和配送可能按海外地区显示。被去广告误拦的淘宝验证码和设备识别域名见 `rules/unblock.txt`。
 - v2fly 的 B 站列表包含 B 站游戏，腾讯音乐列表包含喜马拉雅的 CDN，这些都会走回国。搜狐视频没有合适的列表，默认不回国。
 - 机场 DNS 原样保留，直连流量的域名由机场 DNS 解析。机场更换订阅地址时，需要在每台设备上修改订阅。
 - 测试使用的 QuickJS-ng 是 0.12.1，FlClash 0.9.1 内置的是 0.15.1，脚本只用两者都支持的语法。
@@ -226,5 +227,5 @@ MIHOMO_BIN=/tmp/mihomo ROUTE_PROBE_BIN=/tmp/route-probe MIHOMO_GEODATA_DIR=/tmp/
 ## 致谢和许可
 
 - v2fly/domain-list-community 为 MIT 许可，由 MetaCubeX/meta-rules-dat 构建发布。Sukka 的规则为 AGPL-3.0。
-- 本仓库引用规则地址，不分发规则文件。只复制了少量单条域名：`rules/` 里的淘宝、政务条目取自 v2fly（MIT），银行条目参考了 blackmatrix7 的列表；`test/support/route-probe.mjs` 的测试样例取自 v2fly（经 MetaCubeX 构建，MIT）和 Sukka（AGPL-3.0）。
+- 本仓库引用规则地址，不分发规则文件。只复制了少量单条域名：`rules/` 里的政务条目取自 v2fly（MIT），银行条目参考了 blackmatrix7 的列表；`test/support/route-probe.mjs` 的测试样例取自 v2fly（经 MetaCubeX 构建，MIT）和 Sukka（AGPL-3.0）。
 - 使用 ruleset.skk.moe 即表示接受它的隐私政策。部分机场的服务条款对使用第三方规则有约定，Sukka 的 README 有说明。
