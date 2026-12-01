@@ -42,12 +42,13 @@ const ROUTES = [
   ['tcp', 'c2c.cdn.wechat.com', 443, '回国或直连'],
   // Needs a China IP for other reasons.
   ['tcp', 'h5api.m.taobao.com', 443, '回国或直连'],
-  // Taobao's device-fingerprint, risk and captcha hosts leave by the same IP as Taobao;
-  // Sukka rejects the first two and unblock.txt lets them through.
+  // The Aliyun captcha hosts Taobao pages call leave by the same IP as Taobao;
+  // Sukka rejects ynuf, us.ynuf and acjs, and unblock.txt lets them through.
   ['tcp', 'ynuf.aliapp.org', 443, '回国或直连'],
   ['tcp', 'us.ynuf.aliapp.org', 443, '回国或直连'],
   ['tcp', 'acjs.aliyun.com', 443, '回国或直连'],
   ['tcp', 'cf.aliyun.com', 443, '回国或直连'],
+  ['tcp', 'cfall.aliyun.com', 443, '回国或直连'],
   ['tcp', 'sg-wum.alibaba.com', 443, '回国或直连'],
   ['tcp', 'www.zj.gov.cn', 443, '回国或直连'],
   ['tcp', 'www.icbc.com.cn', 443, '回国或直连'],
