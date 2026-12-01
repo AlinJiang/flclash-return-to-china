@@ -121,7 +121,7 @@ if (!probeBinary) {
     ['tcp', 'api.bilibili.com', 443, ruleTarget],
     ['tcp', 'upos-sz-mirrorcos.bilivideo.com', 443, 'DIRECT'],
     ['tcp', 'interface3.music.163.com', 443, ruleTarget],
-    ['tcp', 'www.taobao.com', 443, ruleTarget],
+    ['tcp', 'www.taobao.com', 443, 'DIRECT'],
     ['tcp', 'amdc.m.taobao.com', 443, 'REJECT'],
     ['tcp', 'vd6.l.qq.com', 443, ruleTarget],
     ['tcp', 'www.icbc.com.cn', 443, ruleTarget],
