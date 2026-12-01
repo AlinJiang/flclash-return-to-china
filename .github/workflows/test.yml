@@ -57,7 +57,9 @@ jobs:
       - name: Fetch GeoIP data once instead of per parse
         run: |
           mkdir -p "$RUNNER_TEMP/geodata"
-          curl --fail --silent --show-error --location --retry 3 \
+          # --retry alone skips odd statuses: GitHub's release download answered
+          # 618 once (2026-12-01) and failed the run before any test.
+          curl --fail --silent --show-error --location --retry 3 --retry-all-errors \
             --output "$RUNNER_TEMP/geodata/geoip.metadb" \
             https://github.com/MetaCubeX/meta-rules-dat/releases/download/latest/geoip.metadb
       - name: Test
