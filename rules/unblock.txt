@@ -17,5 +17,8 @@ DOMAIN-SUFFIX,szbdyd.com
 # 淘宝和阿里云验证码的设备识别与风控脚本：Sukka 把它们列进了 reject。2026-12-01 在 Mac 的 Edge 上逛淘宝，
 # 几分钟里 ynuf.aliapp.org 被拦 22 次、acjs.aliyun.com 被拦 4 次，账号随后被淘宝风控以"爬虫、脚本"限制访问。
 # 阿里云验证码的接入文档要求放行 ynuf.aliapp.org 和 us.ynuf.aliapp.org。放行后按 return.txt 跟淘宝一起回国。
-DOMAIN-SUFFIX,ynuf.aliapp.org
+# 只放行这两个，不放行整个后缀：ph5.ynuf.aliapp.org 是网页的 STUN 探测（UDP 3478），
+# UDP 不走回国，放行后会直连，让风控看到家里的美国 IP，所以它继续被拦。
+DOMAIN,ynuf.aliapp.org
+DOMAIN,us.ynuf.aliapp.org
 DOMAIN,acjs.aliyun.com

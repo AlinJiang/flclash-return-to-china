@@ -109,7 +109,8 @@ const ROUTES = [
   ['tcp', '192.168.1.1', 80, 'DIRECT'],
   // A 回国节点 rule skipped for UDP must not fall through to DIRECT.
   ['udp', 'api.bilibili.com', 443, 'REJECT'],
-  // The fingerprint script's STUN probe would show the home IP next to Taobao's China one.
+  // The fingerprint script's STUN probe stays rejected: UDP would leave DIRECT and show the home IP
+  // next to Taobao's China one.
   ['udp', 'ph5.ynuf.aliapp.org', 3478, 'REJECT'],
   ['udp', 'www.baidu.com', 443, 'DIRECT'],
   ['udp', 'www.google.com', 443, 'DIRECT'],

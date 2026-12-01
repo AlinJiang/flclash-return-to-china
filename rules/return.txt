@@ -29,7 +29,8 @@ DOMAIN-SUFFIX,taobao
 DOMAIN-SUFFIX,tmall
 # 淘宝页面调用的设备识别、风控和验证码接口：跟淘宝走同一条线路，让风控看到同一个出口 IP。
 # 2026-12-01 淘宝本身走回国，这几个却直连，从美国 IP 出去（被拦的两个见 unblock.txt）。
-DOMAIN-SUFFIX,ynuf.aliapp.org
+DOMAIN,ynuf.aliapp.org
+DOMAIN,us.ynuf.aliapp.org
 DOMAIN,acjs.aliyun.com
 DOMAIN,cf.aliyun.com
 DOMAIN,cfall.aliyun.com
