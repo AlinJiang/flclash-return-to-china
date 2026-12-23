@@ -8,7 +8,7 @@
 # GitHub is unreachable the last good config keeps running.
 services:
   mihomo:
-    image: metacubex/mihomo:v1.19.32
+    image: metacubex/mihomo:v1.19.35
     container_name: mihomo-router
     # always, not unless-stopped: a NAS shutdown that stops containers through
     # the Docker API would otherwise leave the gateway down after the reboot.
